@@ -104,7 +104,8 @@ GameObject:
   - component: {fileID: 145887016011883112}
   - component: {fileID: 4452298123886420641}
   - component: {fileID: 1887422254196262677}
-  m_Layer: 0
+  - component: {fileID: 244873178882754789}
+  m_Layer: 6
   m_Name: placeholder_main_character
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -206,6 +207,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveSpeed: 4
   move: {fileID: -4296270846688655030, guid: 70a26ae78b7707848950bc3d7cc36800, type: 3}
+--- !u!114 &244873178882754789
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3203607436070123188}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 719cfa84a11460b4484c222d97d1c7ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterDepthSorting
+  feetPoint: {fileID: 140602292367439016}
+  spriteRenderer: {fileID: 1978896118817890113}
+  baseOrder: 10000
+  sortingPrecision: 100
 --- !u!1 &4700546152521973919
 GameObject:
   m_ObjectHideFlags: 0
