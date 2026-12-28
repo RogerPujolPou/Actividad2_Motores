@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4674483063294234057
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3778917282119244882}
+  m_Layer: 0
+  m_Name: DepthPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3778917282119244882
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4674483063294234057}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.248, y: 1.359, z: -0.005}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1062394458327354309}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2899861407143599157
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -74,6 +105,36 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: f0c14cdaf04a2294aa74f7c48f99eb7f, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 2774220344278030320, guid: d28bde5d20f00c242b3a5d04a6b64e5b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3778917282119244882}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: -6689036041284674117, guid: d28bde5d20f00c242b3a5d04a6b64e5b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4533461409495805186}
   m_SourcePrefab: {fileID: -5645937942226959685, guid: d28bde5d20f00c242b3a5d04a6b64e5b, type: 3}
+--- !u!1 &798726740025901454 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -6689036041284674117, guid: d28bde5d20f00c242b3a5d04a6b64e5b, type: 3}
+  m_PrefabInstance: {fileID: 2899861407143599157}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4533461409495805186
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 798726740025901454}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5dd7a6ef24f3de146b2e8fa74cc5ccb3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureOcclusion
+  feetPoint: {fileID: 0}
+  depthPoint: {fileID: 3778917282119244882}
+--- !u!4 &1062394458327354309 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2774220344278030320, guid: d28bde5d20f00c242b3a5d04a6b64e5b, type: 3}
+  m_PrefabInstance: {fileID: 2899861407143599157}
+  m_PrefabAsset: {fileID: 0}

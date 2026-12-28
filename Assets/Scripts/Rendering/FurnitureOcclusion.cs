@@ -17,6 +17,17 @@ public class FurnitureOcclusion : MonoBehaviour
         occlusionLayer = LayerMask.NameToLayer("Furniture_Occlusion");
 
         meshRenderers = GetComponentsInChildren<MeshRenderer>();
+
+        GameObject playerFeet = GameObject.FindWithTag("PlayerFeet");
+
+        if (playerFeet != null)
+        {
+            feetPoint = playerFeet.transform;
+        }
+        else
+        {
+            Debug.LogError("No se ha encontrado el PlayerFeet.");
+        }
     }
 
     private void LateUpdate()
@@ -42,5 +53,7 @@ public class FurnitureOcclusion : MonoBehaviour
                 meshRenderer.gameObject.layer = targetLayer;
             }
         }
+
+
     }
 }

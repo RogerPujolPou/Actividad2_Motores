@@ -101,8 +101,30 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: cd8fc4128386c9641ae075e80a4108d5, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2185790627854685486}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: cd8fc4128386c9641ae075e80a4108d5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6842355809379431850}
   m_SourcePrefab: {fileID: 100100000, guid: cd8fc4128386c9641ae075e80a4108d5, type: 3}
+--- !u!1 &127173681485320340 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: cd8fc4128386c9641ae075e80a4108d5, type: 3}
+  m_PrefabInstance: {fileID: 937494311530606021}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6842355809379431850
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 127173681485320340}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5dd7a6ef24f3de146b2e8fa74cc5ccb3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureOcclusion
+  feetPoint: {fileID: 0}
+  depthPoint: {fileID: 2185790627854685486}
 --- !u!4 &758891062424390190 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: cd8fc4128386c9641ae075e80a4108d5, type: 3}
