@@ -139,7 +139,7 @@ GameObject:
   - component: {fileID: 5237372635791114347}
   - component: {fileID: 2099716067048878743}
   m_Layer: 7
-  m_Name: placeholder_enemie
+  m_Name: prefab_enemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
