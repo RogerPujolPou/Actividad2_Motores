@@ -105,6 +105,7 @@ GameObject:
   - component: {fileID: 4452298123886420641}
   - component: {fileID: 1887422254196262677}
   - component: {fileID: 244873178882754789}
+  - component: {fileID: 3562967215911668151}
   m_Layer: 6
   m_Name: prefab_main_character
   m_TagString: Untagged
@@ -223,6 +224,27 @@ MonoBehaviour:
   spriteRenderer: {fileID: 1978896118817890113}
   baseOrder: 10000
   sortingPrecision: 100
+--- !u!114 &3562967215911668151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3203607436070123188}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a43f625bacff6eb4ab00eb811a14a020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
+  interactAction: {fileID: 1847868539388530893, guid: 70a26ae78b7707848950bc3d7cc36800, type: 3}
+  feetPoint: {fileID: 140602292367439016}
+  interactionRadius: 1
+  interactableLayers:
+    serializedVersion: 2
+    m_Bits: 512
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 1
 --- !u!1 &4700546152521973919
 GameObject:
   m_ObjectHideFlags: 0
