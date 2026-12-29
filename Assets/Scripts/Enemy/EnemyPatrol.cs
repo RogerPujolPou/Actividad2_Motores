@@ -31,9 +31,16 @@ public class EnemyPatrol : MonoBehaviour
 
     private bool returningToPatrol = false;
 
+    [Header("Capture Settings")]
+    [SerializeField] float captureDistance = 0.5f;
+
+    private GameManager gameManager;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+
+        gameManager = FindAnyObjectByType<GameManager>();
 
         if (patrolRoute == null)
             return;
@@ -49,6 +56,9 @@ public class EnemyPatrol : MonoBehaviour
     private void FixedUpdate()
     {
         DetectPlayer();
+
+        if (CheckCapture())
+            return;
 
         // CHASE
         if (playerDetected && playerFeetPoint != null
@@ -246,5 +256,28 @@ public class EnemyPatrol : MonoBehaviour
         currentWaypoint = closestIndex;
 
         return true;
+    }
+
+    private bool CheckCapture()
+    {
+        if (!playerDetected || playerFeetPoint == null
+            || feetPoint == null || gameManager == null)
+            return false;
+
+        float distance = Vector2.Distance(
+            feetPoint.position,
+            playerFeetPoint.position
+        );
+
+        if (distance <= captureDistance)
+        {
+            rb.linearVelocity = Vector2.zero;
+
+            gameManager.RestartGame();
+
+            return true;
+        }
+
+        return false;
     }
 }
