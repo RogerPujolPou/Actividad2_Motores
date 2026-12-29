@@ -137,6 +137,7 @@ GameObject:
   - component: {fileID: 9117567809686834652}
   - component: {fileID: 408287605127472922}
   - component: {fileID: 5237372635791114347}
+  - component: {fileID: 2099716067048878743}
   m_Layer: 7
   m_Name: placeholder_enemie
   m_TagString: Untagged
@@ -297,3 +298,29 @@ MonoBehaviour:
   spriteRenderer: {fileID: 6838646511557872925}
   baseOrder: 10000
   sortingPrecision: 100
+--- !u!114 &2099716067048878743
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6230913060958851023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b9c1a33da2b72247bdbf31373476d0c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyPatrol
+  patrolRoute: {fileID: 0}
+  feetPoint: {fileID: 130818701058830112}
+  moveSpeed: 1.5
+  arrivalDistance: 0.05
+  loop: 0
+  playerFeetPoint: {fileID: 0}
+  detectionRadius: 3
+  loseRadius: 5
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 265
+  chaseSpeed: 2.5
+  stoppingDistance: 0.1
+  returnCheckRadius: 0.35
