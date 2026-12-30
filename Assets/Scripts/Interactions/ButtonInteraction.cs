@@ -7,6 +7,12 @@ public class ButtonInteraction : MonoBehaviour, InterfaceInteractable
     [SerializeField] Color activatedColor = Color.green;
 
     private bool isActivated = false;
+    private GameManager gameManager;
+
+    private void Awake()
+    {
+        gameManager = FindAnyObjectByType<GameManager>();
+    }
 
     public void Interact()
     {
@@ -18,5 +24,10 @@ public class ButtonInteraction : MonoBehaviour, InterfaceInteractable
         buttonRenderer.material.color = activatedColor;
 
         Debug.Log("Botón activado: " + gameObject.name);
+
+        if (gameManager != null)
+        {
+            gameManager.RegisterButtonActivation();
+        }
     }
 }

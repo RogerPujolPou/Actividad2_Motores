@@ -42548,7 +42548,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10.832439, y: 9.97677, z: -10.79}
+  m_LocalPosition: {x: -1.5524392, y: -4.9632297, z: -10.79}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -113518,7 +113518,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1411473548
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -113570,7 +113570,7 @@ Camera:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1411473547}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 1
   m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
@@ -117903,7 +117903,7 @@ Transform:
   m_GameObject: {fileID: 1535635471}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10.832439, y: 9.97677, z: -10.79}
+  m_LocalPosition: {x: -1.5524392, y: -4.9632297, z: -10.79}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -124170,6 +124170,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b376dcaa29b0a614c8a31c9df6cd8fc7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  requiredButtons: 5
 --- !u!4 &1714643149
 Transform:
   m_ObjectHideFlags: 0
@@ -183753,7 +183754,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2041208882
 Transform:
   m_ObjectHideFlags: 0
@@ -205959,6 +205960,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1831082200}
     m_Modifications:
+    - target: {fileID: 1887422254196262677, guid: c0e22104c8c577e4ca0f1a84ece45a55, type: 3}
+      propertyPath: moveSpeed
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 3203607436070123188, guid: c0e22104c8c577e4ca0f1a84ece45a55, type: 3}
       propertyPath: m_Name
       value: main_character
@@ -205973,11 +205978,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5868391433910389841, guid: c0e22104c8c577e4ca0f1a84ece45a55, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -7.84
+      value: 1.44
       objectReference: {fileID: 0}
     - target: {fileID: 5868391433910389841, guid: c0e22104c8c577e4ca0f1a84ece45a55, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 7.76
+      value: -7.18
       objectReference: {fileID: 0}
     - target: {fileID: 5868391433910389841, guid: c0e22104c8c577e4ca0f1a84ece45a55, type: 3}
       propertyPath: m_LocalPosition.z
