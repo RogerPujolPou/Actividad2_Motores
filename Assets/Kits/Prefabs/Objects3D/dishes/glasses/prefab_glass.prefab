@@ -10,7 +10,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -6689036041284674117, guid: d457e92f7fb23cf429233c8035efd6f1, type: 3}
       propertyPath: m_Name
-      value: simple_glass_cup
+      value: prefab_glass
+      objectReference: {fileID: 0}
+    - target: {fileID: -441327076134335800, guid: d457e92f7fb23cf429233c8035efd6f1, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2774220344278030320, guid: d457e92f7fb23cf429233c8035efd6f1, type: 3}
       propertyPath: m_LocalScale.x

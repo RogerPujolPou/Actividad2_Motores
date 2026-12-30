@@ -27,7 +27,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.2588191, y: 0, z: 0, w: 0.9659258}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.8, y: 0.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1241292161769367240}
@@ -280,8 +280,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.9}
-  m_Radius: 0.35
+  m_Offset: {x: 0, y: -0.78}
+  m_Radius: 0.25
 --- !u!114 &5237372635791114347
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -316,11 +316,12 @@ MonoBehaviour:
   arrivalDistance: 0.05
   loop: 0
   playerFeetPoint: {fileID: 0}
-  detectionRadius: 3
-  loseRadius: 5
+  detectionRadius: 4.5
+  loseRadius: 7
   obstacleLayers:
     serializedVersion: 2
     m_Bits: 265
-  chaseSpeed: 2.5
+  chaseSpeed: 2.8
   stoppingDistance: 0.1
-  returnCheckRadius: 0.35
+  returnCheckRadius: 0.25
+  captureDistance: 0.3
