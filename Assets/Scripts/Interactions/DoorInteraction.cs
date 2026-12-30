@@ -2,6 +2,15 @@ using UnityEngine;
 
 public class DoorInteraction : MonoBehaviour, InterfaceInteractable
 {
+    public enum DoorRequirement
+    {
+        Buttons,
+        ChapelKey
+    }
+
+    [Header("Door Settings")]
+    [SerializeField] DoorRequirement requirement = DoorRequirement.Buttons;
+
     private GameManager gameManager;
     private bool isOpen = false;
 
@@ -15,10 +24,27 @@ public class DoorInteraction : MonoBehaviour, InterfaceInteractable
         if (isOpen || gameManager == null)
             return;
 
-        if (!gameManager.AllButtonsActivated)
+        switch (requirement)
         {
-            Debug.Log("Puerta bloqueada. Faltan botones por activar.");
-            return;
+            case DoorRequirement.Buttons:
+
+                if (!gameManager.AllButtonsActivated)
+                {
+                    Debug.Log("Puerta bloqueada. Faltan botones por activar.");
+                    return;
+                }
+
+                break;
+
+            case DoorRequirement.ChapelKey:
+
+                if (!gameManager.HasChapelKey)
+                {
+                    Debug.Log("Puerta bloqueada. Necesitas la llave de la capilla.");
+                    return;
+                }
+
+                break;
         }
 
         OpenDoor();

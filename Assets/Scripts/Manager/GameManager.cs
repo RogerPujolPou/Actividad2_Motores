@@ -8,12 +8,21 @@ public class GameManager : MonoBehaviour
 
     private int activatedButtons = 0;
     private bool gameOver = false;
+    private bool hasChapelKey = false;
 
     public bool AllButtonsActivated
     {
         get
         {
             return activatedButtons >= requiredButtons;
+        }
+    }
+
+    public bool HasChapelKey
+    {
+        get
+        {
+            return hasChapelKey;
         }
     }
 
@@ -33,6 +42,28 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public void CollectChapelKey()
+    {
+        if (gameOver || hasChapelKey)
+            return;
+
+        hasChapelKey = true;
+
+        Debug.Log("Llave de la capilla recogida");
+    }
+
+    public void WinGame()
+    {
+        if (gameOver || !AllButtonsActivated || !HasChapelKey)
+            return;
+
+        gameOver = true;
+
+        Debug.Log("¡VICTORIA! Has completado la partida.");
+
+        Time.timeScale = 0f;
+    }
+
     public void RestartGame()
     {
         if (gameOver)
@@ -45,5 +76,10 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene(
             SceneManager.GetActiveScene().buildIndex
         );
+    }
+
+    private void OnDestroy()
+    {
+        Time.timeScale = 1f;
     }
 }
