@@ -107,6 +107,7 @@ GameObject:
   - component: {fileID: 244873178882754789}
   - component: {fileID: 3562967215911668151}
   - component: {fileID: 6412817379739377420}
+  - component: {fileID: 2377478848940501109}
   m_Layer: 6
   m_Name: prefab_main_character
   m_TagString: Untagged
@@ -260,6 +261,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxHealth: 3
   invulnerabilityDuration: 1.5
+--- !u!114 &2377478848940501109
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3203607436070123188}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c66a8de9c1dfb34409b8f7bfcbb0dcfe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerCombat
+  attackAction: {fileID: -8080208847354211710, guid: 70a26ae78b7707848950bc3d7cc36800, type: 3}
+  feetPoint: {fileID: 140602292367439016}
+  attackRadius: 0.8
+  attackDamage: 1
+  attackCooldown: 0.7
+  enemyLayers:
+    serializedVersion: 2
+    m_Bits: 128
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 9
 --- !u!1 &4700546152521973919
 GameObject:
   m_ObjectHideFlags: 0
@@ -270,7 +294,7 @@ GameObject:
   m_Component:
   - component: {fileID: 140602292367439016}
   m_Layer: 0
-  m_Name: FeetPoint
+  m_Name: main_FeetPoint
   m_TagString: PlayerFeet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
