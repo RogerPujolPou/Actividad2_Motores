@@ -31,16 +31,17 @@ public class EnemyPatrol : MonoBehaviour
 
     private bool returningToPatrol = false;
 
-    [Header("Capture Settings")]
-    [SerializeField] float captureDistance = 0.5f;
+    [Header("Attack Settings")]
+    [SerializeField] float captureDistance = 0.30f;
+    [SerializeField] int attackDamage = 1;
 
-    private GameManager gameManager;
+    private PlayerHealth playerHealth;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
 
-        gameManager = FindAnyObjectByType<GameManager>();
+        playerHealth = FindAnyObjectByType<PlayerHealth>();
 
         if (patrolRoute == null)
             return;
@@ -261,7 +262,7 @@ public class EnemyPatrol : MonoBehaviour
     private bool CheckCapture()
     {
         if (!playerDetected || playerFeetPoint == null
-            || feetPoint == null || gameManager == null)
+            || feetPoint == null || playerHealth == null)
             return false;
 
         float distance = Vector2.Distance(
@@ -271,9 +272,20 @@ public class EnemyPatrol : MonoBehaviour
 
         if (distance <= captureDistance)
         {
+            RaycastHit2D obstacle = Physics2D.Linecast(
+                feetPoint.position,
+                playerFeetPoint.position,
+                obstacleLayers
+            );
+
+            if (obstacle.collider != null)
+                return false;
+
+            returningToPatrol = true;
+
             rb.linearVelocity = Vector2.zero;
 
-            gameManager.RestartGame();
+            playerHealth.TakeDamage(attackDamage);
 
             return true;
         }

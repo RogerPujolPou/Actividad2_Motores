@@ -106,6 +106,7 @@ GameObject:
   - component: {fileID: 1887422254196262677}
   - component: {fileID: 244873178882754789}
   - component: {fileID: 3562967215911668151}
+  - component: {fileID: 6412817379739377420}
   m_Layer: 6
   m_Name: prefab_main_character
   m_TagString: Untagged
@@ -245,6 +246,20 @@ MonoBehaviour:
   obstacleLayers:
     serializedVersion: 2
     m_Bits: 1
+--- !u!114 &6412817379739377420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3203607436070123188}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6aff05a94a249074bbba006fe83bd6ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  maxHealth: 3
+  invulnerabilityDuration: 1.5
 --- !u!1 &4700546152521973919
 GameObject:
   m_ObjectHideFlags: 0
