@@ -260,7 +260,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxHealth: 3
-  invulnerabilityDuration: 1.5
+  invulnerabilityDuration: 1
 --- !u!114 &2377478848940501109
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -275,9 +275,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCombat
   attackAction: {fileID: -8080208847354211710, guid: 70a26ae78b7707848950bc3d7cc36800, type: 3}
   feetPoint: {fileID: 140602292367439016}
-  attackRadius: 0.8
+  attackRadius: 0.6
   attackDamage: 1
-  attackCooldown: 0.7
+  attackCooldown: 0.9
   enemyLayers:
     serializedVersion: 2
     m_Bits: 128

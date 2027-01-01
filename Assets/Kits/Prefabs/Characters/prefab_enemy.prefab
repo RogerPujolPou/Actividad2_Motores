@@ -325,7 +325,7 @@ MonoBehaviour:
   chaseSpeed: 2.8
   stoppingDistance: 0.1
   returnCheckRadius: 0.25
-  captureDistance: 0.3
+  captureDistance: 0.35
   attackDamage: 1
 --- !u!114 &2731269697226988923
 MonoBehaviour:
@@ -339,4 +339,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73419ec98cb12174881891c3cb828e9e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 3
+  maxHealth: 4

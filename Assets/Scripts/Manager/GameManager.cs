@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour
 {
@@ -11,29 +12,45 @@ public class GameManager : MonoBehaviour
     [SerializeField] Transform playerTransform;
     [SerializeField] Transform playerFeetPoint;
 
+    [Header("Input Settings")]
+    [SerializeField] InputActionReference restartAction;
+
     private int activatedButtons = 0;
     private bool gameOver = false;
     private bool hasChapelKey = false;
+    private bool isRestarting = false;
 
     public bool AllButtonsActivated
     {
-        get
-        {
-            return activatedButtons >= requiredButtons;
-        }
+        get { return activatedButtons >= requiredButtons; }
     }
 
     public bool HasChapelKey
     {
-        get
-        {
-            return hasChapelKey;
-        }
+        get { return hasChapelKey; }
     }
 
     private void Awake()
     {
         activatedButtons = CheckpointManager.ActivatedButtonCount;
+    }
+
+    private void OnEnable()
+    {
+        if (restartAction == null)
+            return;
+
+        restartAction.action.Enable();
+        restartAction.action.performed += OnRestart;
+    }
+
+    private void OnDisable()
+    {
+        if (restartAction == null)
+            return;
+
+        restartAction.action.performed -= OnRestart;
+        restartAction.action.Disable();
     }
 
     private void Start()
@@ -50,8 +67,8 @@ public class GameManager : MonoBehaviour
 
     private void RespawnPlayer()
     {
-        Vector3 offset = playerTransform.position
-            - playerFeetPoint.position;
+        Vector3 offset =
+            playerTransform.position - playerFeetPoint.position;
 
         Vector3 respawnPosition =
             CheckpointManager.RespawnPosition + offset;
@@ -105,12 +122,37 @@ public class GameManager : MonoBehaviour
 
     public void RestartGame()
     {
-        if (gameOver)
+        if (gameOver || isRestarting)
             return;
 
+        Debug.Log("Jugador capturado. Reiniciando partida.");
+
+        ReloadScene();
+    }
+
+    private void OnRestart(InputAction.CallbackContext context)
+    {
+        RestartFromBeginning();
+    }
+
+    public void RestartFromBeginning()
+    {
+        if (isRestarting)
+            return;
+
+        CheckpointManager.ResetProgress();
+
+        Debug.Log("Reinicio manual. Progreso eliminado.");
+
+        ReloadScene();
+    }
+
+    private void ReloadScene()
+    {
+        isRestarting = true;
         gameOver = true;
 
-        Debug.Log("Jugador capturado. Reiniciando partida.");
+        Time.timeScale = 1f;
 
         SceneManager.LoadScene(
             SceneManager.GetActiveScene().buildIndex
