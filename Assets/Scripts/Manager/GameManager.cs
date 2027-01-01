@@ -6,6 +6,11 @@ public class GameManager : MonoBehaviour
     [Header("Progression Settings")]
     [SerializeField] int requiredButtons = 5;
 
+    [Header("Checkpoint Settings")]
+    [SerializeField] Transform startCheckpoint;
+    [SerializeField] Transform playerTransform;
+    [SerializeField] Transform playerFeetPoint;
+
     private int activatedButtons = 0;
     private bool gameOver = false;
     private bool hasChapelKey = false;
@@ -24,6 +29,40 @@ public class GameManager : MonoBehaviour
         {
             return hasChapelKey;
         }
+    }
+
+    private void Awake()
+    {
+        activatedButtons = CheckpointManager.ActivatedButtonCount;
+    }
+
+    private void Start()
+    {
+        if (!CheckpointManager.HasCheckpoint)
+        {
+            CheckpointManager.SaveCheckpoint(
+                startCheckpoint.position
+            );
+        }
+
+        RespawnPlayer();
+    }
+
+    private void RespawnPlayer()
+    {
+        Vector3 offset = playerTransform.position
+            - playerFeetPoint.position;
+
+        Vector3 respawnPosition =
+            CheckpointManager.RespawnPosition + offset;
+
+        respawnPosition.z = playerTransform.position.z;
+
+        playerTransform.position = respawnPosition;
+
+        Physics2D.SyncTransforms();
+
+        Debug.Log("Jugador situado en el checkpoint");
     }
 
     public void RegisterButtonActivation()

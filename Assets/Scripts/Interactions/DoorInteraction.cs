@@ -11,12 +11,22 @@ public class DoorInteraction : MonoBehaviour, InterfaceInteractable
     [Header("Door Settings")]
     [SerializeField] DoorRequirement requirement = DoorRequirement.Buttons;
 
+    [Header("Checkpoint Settings")]
+    [SerializeField] Transform checkpointPoint;
+
     private GameManager gameManager;
     private bool isOpen = false;
 
     private void Awake()
     {
         gameManager = FindAnyObjectByType<GameManager>();
+
+        if (requirement == DoorRequirement.Buttons &&
+            CheckpointManager.FirstDoorOpened)
+        {
+            isOpen = true;
+            gameObject.SetActive(false);
+        }
     }
 
     public void Interact()
@@ -33,6 +43,16 @@ public class DoorInteraction : MonoBehaviour, InterfaceInteractable
                     Debug.Log("Puerta bloqueada. Faltan botones por activar.");
                     return;
                 }
+
+                if (checkpointPoint == null)
+                {
+                    Debug.LogError("Checkpoint de la puerta no asignado.");
+                    return;
+                }
+
+                CheckpointManager.SaveFirstDoor(
+                    checkpointPoint.position
+                );
 
                 break;
 
